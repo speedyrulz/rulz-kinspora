@@ -2,6 +2,9 @@
 # Release, then publishes the release with that version's section of
 # docs/RELEASE-NOTES.md. Installed copies offer it as an update from then on.
 # CI does not run this workflow. `pnpm package` passes --publish never.
+# auto-tag.yml tags each new version merged to main and starts this workflow on
+# that tag through workflow_dispatch, since a tag pushed with GITHUB_TOKEN does
+# not fire the tag trigger. Run it by hand only on a v* tag, never on a branch.
 
 name: Release
 
@@ -9,12 +12,14 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   release:
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
     timeout-minutes: 45
     permissions:

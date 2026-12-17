@@ -45,7 +45,8 @@
   },
   "tag": {
     "pattern": "v{version}",
-    "create": "push"
+    "create": "ci",
+    "rules": ".github/workflows/auto-tag.yml tags every new version that lands on main (v<version> from apps/desktop/package.json) and starts release.yml on it. Do not push tags yourself: bump the version in the PR and merge."
   },
   "release": {
     "mode": "ci-on-tag",
@@ -62,7 +63,9 @@
     "when": "every-ship",
     "url": "https://github.com/speedyrulz/rulz-kinspora.wiki.git",
     "branch": "master",
-    "clone": "scratchpad",
+    "clone": "none",
+    "folder": "wiki",
+    "sync": ".github/workflows/wiki-sync.yml",
     "public": true,
     "changelog": {
       "page": "Changelog.md",
@@ -97,11 +100,11 @@
     ],
     "review": ["Home.md", "_Sidebar.md", "Roadmap.md"],
     "order": "after-release",
-    "rules": "Home.md holds the status line; Roadmap.md the phase status, 'Waiting on outside parties' and decisions. New pages go in _Sidebar.md. Never use places or names from the owner's real Ancestry export as examples, in the wiki or anywhere else."
+    "rules": "Edit the pages in wiki/ in this repository, in the same PR as the change (or a follow-up PR); wiki-sync.yml copies wiki/ to the GitHub wiki when it changes on main and overwrites edits made on the wiki itself. Never clone or push the .wiki.git repository. Home.md holds the status line; Roadmap.md the phase status, 'Waiting on outside parties' and decisions. New pages go in _Sidebar.md. Never use places or names from the owner's real Ancestry export as examples, in the wiki or anywhere else."
   },
   "pulls": {
     "mainCheckout": true
   },
   "extraSteps": [],
-  "notes": "Every release needs a \"## <version>\" section at the top of docs/RELEASE-NOTES.md, written in the PR: the release workflow takes the GitHub Release body from it and fails before the build without it. The workflow builds on the tag, uploads to a draft and publishes it, so installed copies offer the update from then on; check the release is published with the installer, its .blockmap and latest.yml. Stage changed files by name (never git add -A) and scan the diff for personal details before committing; say plainly in the report if a check failed. Watch the CI run on main after the push (ci.yml runs format, lint, typecheck, tests, e2e and the packaged-app test). pnpm format:check is left out of the local checks because Prettier flags the untracked AGENTS.md here; CI runs it. Run tools via package scripts: pnpm exec / pnpm vitest fail with \"'node' is not recognized\" on this PC. Run every wiki git command as git -C <wiki folder>. The project hook .claude/hooks/wiki-reminder.cjs reminds about the wiki after git push / gh pr merge and stays silent for pushes from a folder whose path contains 'wiki'. AGENTS.md and CLAUDE.md stay untracked: they were once pushed by mistake and erased from the public history."
+  "notes": "Every release needs a \"## <version>\" section at the top of docs/RELEASE-NOTES.md, written in the PR: the release workflow takes the GitHub Release body from it and fails before the build without it. The workflow builds on the tag, uploads to a draft and publishes it, so installed copies offer the update from then on; check the release is published with the installer, its .blockmap and latest.yml. Stage changed files by name (never git add -A) and scan the diff for personal details before committing; say plainly in the report if a check failed. Watch the CI run on main after the push (ci.yml runs format, lint, typecheck, tests, e2e and the packaged-app test). pnpm format:check is left out of the local checks because Prettier flags the untracked AGENTS.md here; CI runs it. Run tools via package scripts: pnpm exec / pnpm vitest fail with \"'node' is not recognized\" on this PC. The project hook .claude/hooks/wiki-reminder.cjs reminds about the wiki (the wiki/ folder) after git push / gh pr merge. AGENTS.md and CLAUDE.md stay untracked: they were once pushed by mistake and erased from the public history."
 }

@@ -25,13 +25,13 @@ const TARGETS_WIKI = new RegExp(
 const REMINDER = [
   'Project rule: the owner wants the GitHub wiki updated after every push or merge.',
   'A push or pull-request merge of the main repository just ran.',
-  'If it succeeded, update the wiki before you end this turn:',
-  "(1) clone this repository's wiki (the origin URL with `.wiki.git` in place of `.git`, branch `master`) into a temporary folder;",
-  '(2) add an entry at the top of `Changelog.md` with the date, a link to the commit or pull request, and what changed;',
-  '(3) update every other page the change makes out of date (`Home.md` status, `Roadmap.md`, `Architecture.md`, `Data-Sources.md`, `Development.md`);',
-  '(4) commit and push the wiki.',
+  "The wiki's pages live in the `wiki/` folder of this repository; `.github/workflows/wiki-sync.yml` copies them to the GitHub wiki when they change on main.",
+  'If the change makes the wiki out of date, update it in the same pull request, or in a follow-up one:',
+  '(1) add an entry at the top of `wiki/Changelog.md` with the date, a link to the commit or pull request, and what changed;',
+  '(2) update every other page the change makes out of date (`wiki/Home.md` status, `wiki/Roadmap.md`, `wiki/Architecture.md`, `wiki/Data-Sources.md`, `wiki/Development.md`).',
+  'Do not clone or push the .wiki.git repository: the next sync overwrites edits made there.',
   'The wiki is public: include no personal details, local user paths or secrets.',
-  'Ignore this reminder if the push failed or was a push of the wiki itself.',
+  'Ignore this reminder if the push failed.',
 ].join(' ');
 
 function reminderFor(command) {
